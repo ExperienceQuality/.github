@@ -25,12 +25,13 @@ For org engineering process, see [SDLC.md](SDLC.md).
 
 `ci:publish` builds if needed, then publishes that one package. npm: `"npm publish"` or `"npm run build && npm publish"`. pnpm workspace: `"pnpm run build && pnpm publish --no-git-checks"`.
 
-Root lockfile required (`package-lock.json` or `pnpm-lock.yaml`). pnpm needs root `packageManager: "pnpm@x.y.z"`. Install at root; scripts in `working-directory`.
+Root lockfile required (`package-lock.json`, `pnpm-lock.yaml`, or `bun.lock`). pnpm needs root `packageManager: "pnpm@x.y.z"`. Bun reads `.bun-version` (or `bun-version-file`). Install at root; scripts in `working-directory`.
 
 | Input | Default |
 |-------|---------|
 | `node-version` | `"24"` |
-| `package-manager` (`npm` \| `pnpm`) | required |
+| `package-manager` (`npm` \| `pnpm` \| `bun`) | required |
+| `bun-version-file` (bun only) | `".bun-version"` |
 | `working-directory` | `"."` |
 
 `node-publish` output: `published` = `"true"` / `"false"`.

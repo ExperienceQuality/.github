@@ -14,9 +14,14 @@ on:
         type: string
         default: "24"
       package-manager:
-        description: npm or pnpm
+        description: npm, pnpm, or bun
         required: true
         type: string
+      bun-version-file:
+        description: Bun version file (when package-manager is bun)
+        required: false
+        type: string
+        default: ".bun-version"
       working-directory:
         description: Directory of the package to publish, relative to the repository root (install always runs at the root)
         required: false
@@ -42,12 +47,16 @@ jobs:
           persist-credentials: false
       - if: inputs.package-manager == 'pnpm'
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - if: inputs.package-manager == 'bun'
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: ${{ inputs.bun-version-file }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ inputs.node-version }}
           registry-url: https://npm.pkg.github.com
           scope: "@experiencequality"
-          cache: ${{ inputs.package-manager }}
+          cache: ${{ inputs.package-manager != 'bun' && inputs.package-manager || '' }}
       - name: Install (frozen lockfile)
         env:
           PM: ${{ inputs.package-manager }}
@@ -55,7 +64,8 @@ jobs:
           case "$PM" in
             pnpm) pnpm install --frozen-lockfile ;;
             npm)  npm ci ;;
-            *)    echo "::error::package-manager must be npm or pnpm, got '$PM'"; exit 1 ;;
+            bun)  bun install --frozen-lockfile ;;
+            *)    echo "::error::package-manager must be npm, pnpm or bun, got '$PM'"; exit 1 ;;
           esac
       - name: Publish if new
         id: publish
