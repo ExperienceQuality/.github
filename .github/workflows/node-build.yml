@@ -10,7 +10,7 @@ on:
         type: string
         default: "24"
       package-manager:
-        description: npm, pnpm, or bun
+        description: npm, pnpm, bun, or yarn
         required: true
         type: string
       bun-version-file:
@@ -44,6 +44,8 @@ jobs:
         with:
           node-version: ${{ inputs.node-version }}
           cache: ${{ inputs.package-manager != 'bun' && inputs.package-manager || '' }}
+      - if: inputs.package-manager == 'yarn'
+        run: corepack enable
       - name: Install (frozen lockfile)
         env:
           PM: ${{ inputs.package-manager }}
@@ -52,7 +54,13 @@ jobs:
             pnpm) pnpm install --frozen-lockfile ;;
             npm)  npm ci ;;
             bun)  bun install --frozen-lockfile ;;
-            *)    echo "::error::package-manager must be npm, pnpm or bun, got '$PM'"; exit 1 ;;
+            yarn)
+              case "$(yarn --version | cut -d. -f1)" in
+                1) yarn install --frozen-lockfile ;;
+                *) yarn install --immutable ;;
+              esac
+              ;;
+            *)    echo "::error::package-manager must be npm, pnpm, bun or yarn, got '$PM'"; exit 1 ;;
           esac
       - name: Run ci:build
         working-directory: ${{ inputs.working-directory }}
