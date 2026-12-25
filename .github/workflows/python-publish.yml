@@ -61,7 +61,7 @@ jobs:
           import sys
           import tomllib
           from pathlib import Path
-          data = tomllib.loads(Path("pyproject.toml").read_bytes())
+          data = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
           project = data["project"]
           if "version" not in project:
               sys.stderr.write("pyproject.toml must set static project.version (dynamic versions unsupported)\n")
