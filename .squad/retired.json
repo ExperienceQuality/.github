@@ -1,9 +1,269 @@
 {
   "version": 1,
   "retired": [
-    { "prefix": ".devin/", "since": "2.0.0", "decision": "D1",
-      "reason": "The Devin adapter was retired: xq-squad supports Cursor and Codex." },
-    { "path": ".cursor/agents/reviewer.md", "since": "3.0.0", "decision": "G1",
-      "reason": "Reviewer runs only as goldfish review in a new user-opened chat (#36); Task subagent removed." }
+    {
+      "prefix": ".devin/",
+      "since": "2.0.0",
+      "decision": "D1",
+      "reason": "The Devin adapter was retired: xq-squad supports Cursor and Codex."
+    },
+    {
+      "path": ".cursor/agents/reviewer.md",
+      "since": "3.0.0",
+      "decision": "G1",
+      "reason": "Reviewer runs only as goldfish review in a new user-opened chat (#36); Task subagent removed."
+    },
+    {
+      "path": ".cursor/agents/analyst.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 Cursor subagents are dev and test only; discovery lives in the main agent."
+    },
+    {
+      "path": ".cursor/agents/implementer.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Replaced by dev subagent and dev-* playbooks."
+    },
+    {
+      "path": ".cursor/agents/tester.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Replaced by test subagent and test-* playbooks."
+    },
+    {
+      "path": ".cursor/agents/memory-maintainer.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Main agent owns MEMORY.md updates at closeout in v4."
+    },
+    {
+      "path": ".squad/agents/lead.md",
+      "since": "4.0.1",
+      "decision": "V4",
+      "reason": "Stale v3 lead contract shipped beside v4; the Agent Lead entry is root AGENTS.md and xq-run only."
+    },
+    {
+      "path": ".cursor/hooks/xq-squad-git-guard.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 relies on branch protection and explicit approval gates instead of Cursor hooks."
+    },
+    {
+      "path": ".cursor/hooks/xq-squad-hook-io.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 relies on branch protection and explicit approval gates instead of Cursor hooks."
+    },
+    {
+      "path": ".cursor/hooks/xq-squad-scope-guard.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 relies on branch protection and explicit approval gates instead of Cursor hooks."
+    },
+    {
+      "path": ".cursor/hooks/xq-squad-verify-reminder.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 relies on branch protection and explicit approval gates instead of Cursor hooks."
+    },
+    {
+      "path": ".codex/hooks/xq-squad-hook-io.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 relies on explicit approval gates instead of Codex hooks."
+    },
+    {
+      "path": ".codex/hooks/xq-squad-scope-guard.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 relies on explicit approval gates instead of Codex hooks."
+    },
+    {
+      "path": ".codex/hooks/xq-squad-verify-reminder.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 relies on explicit approval gates instead of Codex hooks."
+    },
+    {
+      "path": ".cursor/skills/squad-delivery/SKILL.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Replaced by the xq-run spec-to-closeout playbook."
+    },
+    {
+      "path": ".agents/skills/squad-delivery/SKILL.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Replaced by the xq-run spec-to-closeout playbook."
+    },
+    {
+      "path": ".cursor/skills/goldfish-review/SKILL.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Replaced by the xq-review fresh-chat review playbook."
+    },
+    {
+      "path": ".agents/skills/goldfish-review/SKILL.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Replaced by the xq-review fresh-chat review playbook."
+    },
+    {
+      "path": ".cursor/skills/fetch-openapi-spec/SKILL.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Not part of the lean v4 Cursor-first distribution."
+    },
+    {
+      "path": ".agents/skills/fetch-openapi-spec/SKILL.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Not part of the lean v4 Cursor-first distribution."
+    },
+    {
+      "path": ".cursor/skills/train-me/SKILL.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Not part of the lean v4 Cursor-first distribution."
+    },
+    {
+      "path": ".agents/skills/train-me/SKILL.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Not part of the lean v4 Cursor-first distribution."
+    },
+    {
+      "path": ".squad/README.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 entry contract lives in root AGENTS.md and xq-run."
+    },
+    {
+      "path": ".squad/agents/analyst.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 Cursor path uses dev/test subagents; canonical squad agent docs retired from consumer installs."
+    },
+    {
+      "path": ".squad/agents/implementer.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 Cursor path uses dev/test subagents; canonical squad agent docs retired from consumer installs."
+    },
+    {
+      "path": ".squad/agents/tester.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 Cursor path uses dev/test subagents; canonical squad agent docs retired from consumer installs."
+    },
+    {
+      "path": ".squad/agents/memory-maintainer.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Main agent owns MEMORY.md at closeout in v4."
+    },
+    {
+      "path": ".squad/agents/reviewer.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "v4 unbiased review uses xq-review in a fresh chat, not a squad agent profile."
+    },
+    {
+      "path": ".squad/workflows/delivery.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Replaced by xq-run waves."
+    },
+    {
+      "path": ".squad/workflows/concurrent-delivery.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Replaced by worktree.mjs and xq-run."
+    },
+    {
+      "path": ".squad/workflows/goldfish-review.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Replaced by xq-review."
+    },
+    {
+      "path": ".squad/workflows/memory-maintenance.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "MEMORY.md updates are owned by the main agent at xq-run closeout."
+    },
+    {
+      "path": ".squad/workflows/parallel-execution.md",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Parallel work uses per-task worktrees in xq-run."
+    },
+    {
+      "path": ".squad/schemas/delivery-session.schema.json",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Concurrent-delivery session schema is retired with v3 delivery."
+    },
+    {
+      "path": ".squad/schemas/memory-record.schema.json",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Lean v4 memory is MEMORY.md only at consumer install time."
+    },
+    {
+      "path": ".squad/scripts/delivery-registry.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Concurrent-delivery registry machinery is retired in v4."
+    },
+    {
+      "path": ".squad/scripts/delivery-scope.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Concurrent-delivery scope machinery is retired in v4."
+    },
+    {
+      "path": ".squad/scripts/delivery-session.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Concurrent-delivery session machinery is retired in v4."
+    },
+    {
+      "path": ".squad/scripts/delivery-verify.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Concurrent-delivery verify machinery is retired in v4."
+    },
+    {
+      "path": ".squad/scripts/memory-search.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Structured memory search scripts are retired with v3 memory workflows."
+    },
+    {
+      "path": ".squad/scripts/memory-update.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Structured memory update scripts are retired with v3 memory workflows."
+    },
+    {
+      "path": ".squad/scripts/fetch-openapi-spec.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "fetch-openapi-spec skill and script are not shipped in lean v4."
+    },
+    {
+      "path": ".squad/scripts/goldfish-review-codex.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Automated Codex goldfish review is deferred in v4.0.0."
+    },
+    {
+      "path": ".squad/scripts/scope-guard-core.mjs",
+      "since": "4.0.0",
+      "decision": "V4",
+      "reason": "Hook scope-guard core is retired with v4 hook removal."
+    }
   ]
 }

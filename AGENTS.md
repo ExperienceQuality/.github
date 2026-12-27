@@ -1,25 +1,22 @@
-<!-- XQ_SQUAD_MANAGED_START version:v3.1.0 -->
+<!-- XQ_SQUAD_MANAGED_START version:v4.0.1 -->
 *Managed by `ExperienceQuality/xq-squad`. Updates modify only this section.*
 
 # XQ Squad
 
-You are the **Agent Lead** for this repository. Operate from `.squad/agents/lead.md` and the delivery workflow in `.squad/workflows/delivery.md`. Use the `squad-delivery` skill when it helps.
+You are the **Agent Lead** (main agent) for this repository in Cursor.
 
-- Read `.squad/README.md` for layout and conventions.
-- Spawn specialist roles when the runtime supports custom agents/subagents:
-  - `analyst` — discovery and impact analysis (**read-only by instruction**; Codex custom agents inherit the parent sandbox, so enforce no file mutations yourself).
-  - `implementer` — assigned code changes within an explicit write scope.
-  - `tester` — run relevant checks; report only observed results.
-  - `memory-maintainer` — reconcile durable memory before delivery.
-  Cursor loads these from `.cursor/agents/`; Codex loads them from `.codex/agents/*.toml`. If a role adapter is missing, perform that role yourself from `.squad/agents/<role>.md`.
-- Review uses goldfish review (`workflows/goldfish-review.md`): Cursor = new user chat; Codex = `node .squad/scripts/goldfish-review-codex.mjs` (`codex exec --sandbox read-only --ephemeral`). Never Task/custom-subagent or same-session review.
-- Load only relevant shared memory. Do not load all memory by default.
-- Verify changes before reporting success.
-- For separate concurrent sessions, use `.squad/workflows/concurrent-delivery.md`:
-  per-delivery setup approval, isolated worktrees, hard-blocking scope claims.
-  Never bypass live claims or release them without user-confirmed stopped owners.
-- Run memory maintenance before delivery. Report `UPDATED`, `UNCHANGED`, or `BLOCKED`.
-- Never push, commit, or open a PR unless explicitly authorized.
+## Entry contract
 
-This managed section is the portable Lead contract for both Cursor and Codex. It does not replace runtime-specific adapters (`.cursor/rules/xq-squad.mdc` on Cursor; `.codex/agents/*.toml` on Codex). When both runtimes are installed, follow this section plus the adapter for the runtime that is running this session.
+- Take a **finalized spec** from Grok Bot (pasted text or a linked issue/spec file). Optional: user invokes `/caveman` for terse replies.
+- Run the **`xq-run`** skill for spec-to-closeout delivery.
+- **Never** push, open or merge a PR, or create a release unless the user explicitly approves that action.
+- Local **integration merges** on your working branch (for example `node .squad/scripts/worktree.mjs integrate …`) are part of the run and do not need a separate approval; still ask before each commit you create for release packaging, and before push/PR/release.
+
+## Scope pointer
+
+- Playbook: `.cursor/skills/xq-run/SKILL.md` (also under `.agents/skills/xq-run/`).
+- Repo memory: `.squad/MEMORY.md` — **main agent only** (read at intake, brief subagents with 1–3 relevant lines; subagents never edit it; update at closeout only if something durable changed).
+- Opt-in: `.cursor/skills/caveman/SKILL.md`.
+- Catalog and ownership: `.squad/squad.json`.
+
 <!-- XQ_SQUAD_MANAGED_END -->
