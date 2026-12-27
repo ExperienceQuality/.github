@@ -14,6 +14,58 @@ const entryHasSquadCommand = (entry) => {
   );
 };
 
+export function stripSquadCodexHooksConfig(existing) {
+  if (!existing || typeof existing !== 'object' || Array.isArray(existing)) {
+    throw new Error('not an object');
+  }
+  if (existing.hooks !== undefined && (typeof existing.hooks !== 'object' || Array.isArray(existing.hooks))) {
+    throw new Error('hooks is not an object');
+  }
+  const result = { ...existing };
+  const hooks = {};
+  for (const [event, entries] of Object.entries(existing.hooks || {})) {
+    const kept = Array.isArray(entries) ? entries.filter((e) => !entryHasSquadCommand(e)) : entries;
+    if (Array.isArray(kept) && kept.length) hooks[event] = kept;
+  }
+  if (Object.keys(hooks).length === 0) {
+    delete result.hooks;
+  } else {
+    result.hooks = hooks;
+  }
+  return result;
+}
+
+export async function stripCodexSquadHooks(existingPath) {
+  let text;
+  try {
+    text = await readFile(existingPath, 'utf8');
+  } catch {
+    return { status: 'absent', applied: false, deleted: false };
+  }
+  let existing;
+  try {
+    existing = JSON.parse(text);
+    stripSquadCodexHooksConfig(existing);
+  } catch (err) {
+    return {
+      status: 'conflict',
+      applied: false,
+      deleted: false,
+      reason: `consumer hooks.json is not valid hooks config (${err.message})`,
+    };
+  }
+  const stripped = stripSquadCodexHooksConfig({ ...existing });
+  if (!stripped.hooks || Object.keys(stripped.hooks).length === 0) {
+    const { unlink } = await import('node:fs/promises');
+    await unlink(existingPath);
+    return { status: 'deleted', applied: true, deleted: true };
+  }
+  const tmp = join(dirname(existingPath), `.${basename(existingPath)}.tmp`);
+  await writeFile(tmp, `${JSON.stringify(stripped, null, 2)}\n`, 'utf8');
+  await rename(tmp, existingPath);
+  return { status: 'stripped', applied: true, deleted: false };
+}
+
 export function mergeCodexHooksConfig(existing, distributed) {
   const result = { ...existing };
   if (distributed.description && !result.description) result.description = distributed.description;
