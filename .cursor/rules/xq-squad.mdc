@@ -6,6 +6,7 @@ alwaysApply: true
 # XQ Squad (Cursor)
 
 - Follow the managed contract in root **`AGENTS.md`**.
-- For a finalized Grok Bot spec, load and run **`xq-run`** (`.cursor/skills/xq-run/SKILL.md`).
-- Unbiased review: **`xq-review`** in a **new** chat after integrate and checks — never same-session review.
-- Never commit, push, open a PR, or release without explicit user approval.
+- If the task brief starts with `<!-- XQ_SQUAD_PROJECT_WORKER skill:<name> branch:<name> -->`, follow **Project Worker Mode** in `AGENTS.md`: run only the assigned skill; do not act as Agent Lead, load `xq-run`, run `worktree.mjs`/`cleanup.mjs`, or spawn `dev`/`test` subagents. If the worker brief is malformed or incomplete, stop and report; do not fall back to Agent Lead.
+- Otherwise, for a finalized Grok Bot spec, load and run **`xq-run`** (`.cursor/skills/xq-run/SKILL.md`).
+- Unbiased review: **`xq-review`** in a **new** chat after integrate and checks, or in a fresh Cloud Agent worker spawned by a Cursor Project coordinator — never same-session review. Reviewers are always read-only.
+- Never commit, push, open a PR, or release without explicit user approval, **except** in Project Worker Mode for `dev-change` and `test-verify`: those workers may commit, push to their assigned feature branch, and open or update a **Draft PR**. Pushing to `main`, marking ready for review, merging, and releasing still require explicit human approval.
