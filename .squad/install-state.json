@@ -1,12 +1,12 @@
 {
-  "version": "4.0.1",
-  "release_tag": "v4.0.1",
+  "version": "4.1.0",
+  "release_tag": "v4.1.0",
   "config_schema_version": "1.0.0",
   "memory_schema_version": "2.0.0",
   "runtime": "cursor",
   "installed_at": "2026-12-22T16:07:15.542Z",
   "managed_files": {
-    ".cursor/rules/xq-squad.mdc": "89e3d2df328d32a7232f6a8548309beb1d499bf66fca89e31fa2ddb0a80a7a62",
+    ".cursor/rules/xq-squad.mdc": "0c2d9a123c73fc1b2b863937a2c92ef8c94bf9af70ca5a99c2bfe897fc475222",
     ".cursor/skills/caveman/SKILL.md": "19494c813385db9269a1a08d0f9e163d29fe7a7fe552054be889472758e644fa",
     ".squad/retired.json": "6215b279e2b52258c1f26ad410b7da10a95ccce478dde0bb3d8288941ec6d18a",
     ".squad/schemas/squad-config.schema.json": "deb52d34f697e71c721ed4797c03cc2315e7c46c8388752b30241ca6847856db",
@@ -15,24 +15,26 @@
     ".squad/scripts/merge-codex-hooks.mjs": "726ee194a81f9a111e8b8b8db134fa317643fd815743a6ba83c13d68ea0d8288",
     ".squad/scripts/merge-cursor-hooks.mjs": "c3a851123dc10ca02d8d1861b4c21da4301656b092946bb152e406db5f9550e1",
     ".squad/scripts/runtime-select.mjs": "829237ab79c87b8b05d0244d19df4d7fc1bfbc8a6589e07275171a29ca740c2a",
-    ".squad/scripts/upgrade-managed.mjs": "d65d2411007c2bf103cae75627fcbf74cc39cdad15d1f7740ceb29118e9a31b9",
+    ".squad/scripts/upgrade-managed.mjs": "7aa766545a30ce8d6dcc12d5b2432497e060eaea2fe98df0cf54a6a472325215",
     ".squad/scripts/write-install-state.mjs": "661f3741a588d6e85edee4941d78959747c5998d785e5a459847914fb5583502",
-    ".squad/squad.json": "82a91c4fba678747da42a7572c4d027dce512a6139bf240ab49805374407c109",
-    "AGENTS.md": "ef7c0657e907bbbb5abbfd64e8619ae91370ddfb15d1b7d74e4031fcf832419f",
+    ".squad/squad.json": "7a3eca615615047ab26880cafdcee3796d2209c293600c7fb04219ecad22ebad",
+    "AGENTS.md": "e2678d22636713c700b262f094fd18c26d6186c04d72dd6b66641ddb5d40bde2",
     ".cursor/agents/dev.md": "9179a35413c7fa03d53f8eff68ba07e895fa87f75b466b3e31a6cdf42cb28b27",
     ".cursor/agents/test.md": "f8f6fef4555bc822a7717edf3b1a2f93a69a29a33726fc5938993941805314e4",
-    ".cursor/skills/dev-change/SKILL.md": "394561b661b9f0925a9bd667cc701015b95e9b1f7d84229cbaac65dd2ba61c2e",
-    ".cursor/skills/test-verify/SKILL.md": "973c9c649335926212316c042b61259371dc209e6711fc8b63deca76a385876c",
-    ".cursor/skills/xq-review/SKILL.md": "c6c83e7c05387d68ca91891302ca8ef502582f8eadae99111fb169a3f7c8da20",
+    ".cursor/skills/dev-change/SKILL.md": "bd61829bafc4a6927ddb1b0b4b7096d639622997b7c85559276d6e726aa9cf79",
+    ".cursor/skills/test-verify/SKILL.md": "ca64b3e812d19a2a1a4083f48c66d8102dbbc4800406ba86a1e14baaf8a2bb28",
+    ".cursor/skills/xq-review/SKILL.md": "cabfa996f368f8fb4decc97a4c984ef0cf96cb3228b86d85a8752c6e7a142047",
     ".cursor/skills/xq-run/SKILL.md": "98f1b12a73e5ddf74bafc39bf866786ec95882163972a8d33704a6b3384088e4",
     ".squad/gitignore.snippet": "b8393e1e02527d5d121a6a9ecc850cf489f290df9f03f8609c4f56b079903067",
     ".squad/scripts/cleanup.mjs": "f436fadd10d919d57eee99cea31372d62e1e481bb0644e8004df2efc15ffe301",
     ".squad/scripts/worktree.mjs": "312bd9c86299bdcfad5b55b477bd9073e09683718778eb42aadadf2e995d67a9",
-    ".squad/scripts/xq-review-packet.mjs": "d228e6c38617feb6210dfef302b3dd61fa990529a96d737aa462a4d6cb2bdf2f"
+    ".squad/scripts/xq-review-packet.mjs": "d228e6c38617feb6210dfef302b3dd61fa990529a96d737aa462a4d6cb2bdf2f",
+    ".squad/project-workflow.md": "31b209cca6aa6c7033b90223d9ca291baa85e9790743cb1e75d057777d1bc0c0"
   },
   "retired_files": {},
   "ownership": {
     "upstream_managed": [
+      ".squad/project-workflow.md",
       ".squad/schemas/**",
       ".squad/scripts/**",
       ".cursor/agents/**",
@@ -55,5 +57,5 @@
       ".agents/skills/local-*"
     ]
   },
-  "updated_at": "2026-12-27T15:02:55.709Z"
+  "updated_at": "2026-12-28T05:22:58.517Z"
 }

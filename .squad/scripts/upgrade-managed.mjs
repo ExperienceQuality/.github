@@ -223,6 +223,17 @@ export async function upgradeManaged(targetDir, newDir, version, { retired = 'ke
     const newPath = join(newDir, rel);
     const oldHash = state.managed_files[rel];
 
+    // Consumer-owned paths that were historically recorded as managed
+    // (notably .squad/MEMORY.md) must never conflict or be overwritten.
+    if (isConsumerOwned(rel)) {
+      if (!(await exists(consumerPath)) && (await exists(newPath))) {
+        await mkdir(dirname(consumerPath), { recursive: true });
+        await copyFile(newPath, consumerPath);
+        applied.push(rel);
+      }
+      continue;
+    }
+
     if (!(await exists(newPath))) {
       // Retired: the new release no longer ships this file. Never a conflict.
       retiredSet.add(rel);
@@ -285,6 +296,17 @@ export async function upgradeManaged(targetDir, newDir, version, { retired = 'ke
     const rel = relative(newDir, abs).split(sep).join('/');
     if (MERGE_MANAGED.has(rel) || managedSet.has(rel)) continue;
     const consumerPath = join(targetDir, rel);
+    // Adoption must not treat consumer-owned files as newly managed. After a
+    // v4.0.1 upgrade, MEMORY.md is often absent from managed_files; a custom
+    // MEMORY.md must survive without MEMORY.md.squad-upstream.
+    if (isConsumerOwned(rel)) {
+      if (!(await exists(consumerPath))) {
+        await mkdir(dirname(consumerPath), { recursive: true });
+        await copyFile(abs, consumerPath);
+        applied.push(rel);
+      }
+      continue;
+    }
     if (!(await exists(consumerPath))) {
       await mkdir(dirname(consumerPath), { recursive: true });
       await copyFile(abs, consumerPath);
@@ -346,6 +368,7 @@ export async function upgradeManaged(targetDir, newDir, version, { retired = 'ke
     }
     const consumerPath = join(targetDir, rel);
     if (!(await exists(consumerPath))) continue;
+    if (isConsumerOwned(rel)) continue;
     // Only files actually written by this upgrade (and merge-managed files)
     // get a new baseline; kept consumer edits retain the old one.
     updatedManaged[rel] = appliedSet.has(rel) || MERGE_MANAGED.has(rel)

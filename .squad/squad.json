@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/squad-config.schema.json",
   "name": "xq-squad",
-  "version": "4.0.1",
-  "release_tag": "v4.0.1",
+  "version": "4.1.0",
+  "release_tag": "v4.1.0",
   "config_schema_version": "1.0.0",
   "memory_schema_version": "2.0.0",
   "repository": "https://github.com/ExperienceQuality/xq-squad",
@@ -64,6 +64,13 @@
         "managed": true
       }
     },
+    "workflows": {
+      "project-workflow": {
+        "path": "project-workflow.md",
+        "description": "Multi-repo Cursor Project coordinator workflow.",
+        "managed": true
+      }
+    },
     "schemas": {
       "squad-config": {
         "path": "schemas/squad-config.schema.json",
@@ -91,6 +98,7 @@
   },
   "ownership": {
     "upstream_managed": [
+      ".squad/project-workflow.md",
       ".squad/schemas/**",
       ".squad/scripts/**",
       ".cursor/agents/**",
